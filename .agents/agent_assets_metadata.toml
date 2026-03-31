@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "X0nWiVv0CUmhMSj302Efu"
+uri = "file://yachinja.zip"
+type = "unspecified"
+title = "YACHINJA Site Files"

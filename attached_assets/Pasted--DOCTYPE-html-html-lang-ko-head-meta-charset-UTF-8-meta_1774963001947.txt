@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YACHINJA | 야구에 미친 자</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --point-red: #E31937;
+            --card-bg: #1a1a1a;
+            --accent-gold: #FFD700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            font-family: 'Noto Sans KR', sans-serif;
+            padding-bottom: 70px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 100;
+        }
+        .logo {
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            padding: 20px 15px 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .live-dot {
+            width: 8px; height: 8px;
+            background: var(--point-red);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            animation: blink 1s infinite;
+        }
+
+        /* KBO Score Cards */
+        .score-container {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 15px;
+            gap: 15px;
+        }
+        .score-card {
+            min-width: 280px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+        .team-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .score { font-size: 1.5rem; font-weight: bold; }
+
+        /* Shop Section */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 15px;
+        }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #555;
+        }
+        .product-info { padding: 10px; }
+        .product-name { font-size: 0.9rem; margin-bottom: 5px; }
+        .product-price { color: var(--accent-gold); font-weight: bold; }
+        .buy-btn {
+            width: 100%;
+            background: var(--point-red);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Bottom Nav */
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #111;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #333;
+        }
+        .nav-item { color: #888; font-size: 0.7rem; text-align: center; text-decoration: none; }
+        .nav-item.active { color: white; }
+
+        @keyframes blink { 0% {opacity: 1;} 50% {opacity: 0.3;} 100% {opacity: 1;} }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">YACHINJA</div>
+    </header>
+
+    <div class="section-title">
+        <span><span class="live-dot"></span>실시간 KBO 스코어</span>
+        <span style="font-size: 0.8rem; color: #888;">더보기 ></span>
+    </div>
+    <div class="score-container" id="score-board">
+        </div>
+
+    <div class="section-title">
+        <span>야친자 단독 굿즈</span>
+    </div>
+    <div class="shop-grid">
+        <div class="product-card">
+            <div class="product-img">LOGO T-SHIRT</div>
+            <div class="product-info">
+                <div class="product-name">야친자 오리지널 블랙 티셔츠</div>
+                <div class="product-price">35,000원</div>
+                <button class="buy-btn">구매하기</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img">BALL CAP</div>
+            <div class="product-info">
+                <div class="product-name">야친자 시그니처 볼캡</div>
+                <div class="product-price|">29,000원</div>
+                <button class="buy-btn">구매하기</button>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#" class="nav-item active">홈</a>
+        <a href="#" class="nav-item">기록</a>
+        <a href="#" class="nav-item">샵</a>
+        <a href="#" class="nav-item">마이</a>
+    </nav>
+
+    <script>
+        // 더미 데이터 (나중에 실제 API 연동 가능)
+        const games = [
+            { home: "KIA", away: "SSG", homeScore: 5, awayScore: 2, inning: "8회말" },
+            { home: "LG", away: "두산", homeScore: 3, awayScore: 4, inning: "종료" },
+            { home: "삼성", away: "한화", homeScore: 1, awayScore: 1, inning: "5회초" }
+        ];
+
+        const scoreBoard = document.getElementById('score-board');
+
+        games.forEach(game => {
+            const card = document.createElement('div');
+            card.className = 'score-card';
+            card.innerHTML = `
+                <div style="font-size: 0.8rem; color: #888; margin-bottom: 10px;">${game.inning}</div>
+                <div class="team-info">
+                    <span>${game.home}</span>
+                    <span class="score">${game.homeScore}</span>
+                </div>
+                <div class="team-info">
+                    <span>${game.away}</span>
+                    <span class="score">${game.awayScore}</span>
+                </div>
+            `;
+            scoreBoard.appendChild(card);
+        });
+    </script>
+</body>
+</html>

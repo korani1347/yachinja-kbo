@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { User, Trophy, Activity, Menu } from "lucide-react";
+import { User, Trophy, Activity, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TEAMS = [
@@ -33,6 +33,9 @@ export default function Header() {
           </Link>
           <Link href="/standings" className={cn("text-muted-foreground hover:text-white transition-colors", location === "/standings" && "text-white")} data-testid="link-standings">
             <Trophy className="w-5 h-5" />
+          </Link>
+          <Link href="/shop" className={cn("text-muted-foreground hover:text-white transition-colors", location === "/shop" && "text-primary")} data-testid="link-shop">
+            <ShoppingBag className="w-5 h-5" />
           </Link>
           <Link href="/my" className={cn("text-muted-foreground hover:text-white transition-colors", location === "/my" && "text-white")} data-testid="link-my">
             <User className="w-5 h-5" />

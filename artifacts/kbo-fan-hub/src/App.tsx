@@ -8,6 +8,7 @@ import Home from "@/pages/Home";
 import Live from "@/pages/Live";
 import StandingsPage from "@/pages/StandingsPage";
 import My from "@/pages/My";
+import Shop from "@/pages/Shop";
 import NotFound from "@/pages/not-found";
 import Header from "@/components/Header";
 
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/live" component={Live} />
       <Route path="/standings" component={StandingsPage} />
+      <Route path="/shop" component={Shop} />
       <Route path="/my" component={My} />
       <Route component={NotFound} />
     </Switch>
